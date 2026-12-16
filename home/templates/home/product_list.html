@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Store | Products</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        /* Navbar */
+        nav {
+            background: #172554;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            font-size: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(120deg, #2563eb, #7c3aed);
+            color: white;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+        }
+
+        /* Products */
+        .container {
+            padding: 45px 8%;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            height: 210px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e8edff;
+            font-size: 90px;
+        }
+
+        .details {
+            padding: 22px;
+        }
+
+        .details h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #2563eb;
+            font-size: 23px;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .stock {
+            color: #15803d;
+            margin-bottom: 15px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            background: #2563eb;
+            color: white;
+        }
+
+        .add-btn {
+            display: inline-block;
+            background: #16a34a;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+
+            .container {
+                padding: 30px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>🛍 Smart Store</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="#products">Products</a>
+            <a href="/admin/">Admin</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Welcome to Smart Store</h1>
+        <p>Discover quality products at amazing prices.</p>
+    </section>
+
+    <section class="container" id="products">
+
+        <div class="heading">
+            <h2>Our Products</h2>
+            <p>Explore our latest collection</p>
+
+            <a href="{% url 'product_create' %}" class="add-btn">
+                + Add New Product
+            </a>
+        </div>
+
+        <div class="products">
+
+            {% for product in products %}
+
+            <div class="card">
+
+                <div class="product-image">
+
+                    {% if "phone" in product.name|lower %}
+                        📱
+                    {% elif "bottle" in product.name|lower %}
+                        🍼
+                    {% else %}
+                        📦
+                    {% endif %}
+
+                </div>
+
+                <div class="details">
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p>{{ product.description }}</p>
+
+                    <div class="price">
+                        ₹{{ product.price }}
+                    </div>
+
+                    <p class="stock">
+                        Available Stock: {{ product.stock }}
+                    </p>
+
+                    <div class="actions">
+
+                        <a href="{% url 'product_update' product.pk %}"
+                           class="btn">
+                            Edit Product
+                        </a>
+
+                        <a href="{% url 'product_delete' product.pk %}"
+                           class="btn">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+            {% empty %}
+
+                <div class="empty">
+                    <h2>No Products Yet!</h2>
+                    <p>Add your first product to the store.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Smart Store | Built with Django ❤️</p>
+    </footer>
+
+</body>
+</html>
