@@ -71,3 +71,4 @@ def student_delete(request, pk):
     return render(request, 'home/student_confirm_delete.html', {
         'student': student
     })
+3
